@@ -1,16 +1,11 @@
 import { FC } from 'react';
 import { Box, styled } from '@mui/material';
-import dynamic from 'next/dynamic';
 
-import Loading from '@/components/loading';
+import MobileMenuList from '../../menu-list';
+
+import MenuList from './MenuList';
+
 import { MENULISTS } from '@/utils/constants/menu-list';
-
-const MenuList = dynamic(() => import('./MenuList'), {
-  loading: () => <Loading />
-});
-const MobileMenuList = dynamic(() => import('../../menu-list'), {
-  loading: () => <Loading />
-});
 
 const StyledNavigationMenu = styled(Box)(() => ({
   color: '#f5f5f5',

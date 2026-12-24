@@ -24,7 +24,7 @@ Welcome to my portfolio! This repository showcases some of my projects and skill
 - Specifically, to calculate the amount for one month, the user can input their income and expenses for that period, and the program will automatically calculate the remaining funds at the end of the month. To calculate the total amount for the month, the user can input data for several months, and the program will sum up all income and expenses over that period, providing an overall picture of their finances for that period.
 - 
 - Technologies Used: **React** *Typescript*, date-fns, dayjs, dotenv, firebase, formik, lodash, node-telegram-bot-api, numeral, prettier, react-draggable, react-helmet, react-helmet-async, react-redux, react-router-dom, react-table, redux-persist, ts-node, yup, use-react-router-breadcrumbs, 
-- Link to Project: [Financial planner](https://financial-planner-three.vercel.app/).
+- Link to Project: [Finanalyst](https://finanalyst.vercel.app/).
 
 ### Project 3: Bilingual
 - Bilingual is a web service designed for creating and taking tests in two languages (e.g., English and another language). Users can create their own tests, consisting of questions and answer options in each language, as well as customize test parameters (e.g., time limits). Additionally, Bilingual offers the capability to take voice tests, where users can record their answers to questions using a microphone.
@@ -34,7 +34,7 @@ Welcome to my portfolio! This repository showcases some of my projects and skill
 - Bilingual serves as an interactive language learning platform that allows users to assess their language skills and progress, as well as improve their communication abilities in different languages.
 - 
 - Technologies Used: **Next.js** *TypeScript* next-auth, next-router-mock, react-redux, redux-persist, stream-browserify, webpack-cli, webpack-dev-server, three, babel-loader, css-loader, css-loader, file-loader, html-webpack-plugin, prettier, storybook, style-loader, ts-loader, ts-loader, @reduxjs/toolkit, @mui/material, bcryptjs, cookie, crypto-browserify.
-- Link to Project: [Bilingual](https://bilingual-nextjs.vercel.app/).
+- Link to Project: [Bilingual](https://bilimgual.vercel.app/).
 
 ## Skills
 

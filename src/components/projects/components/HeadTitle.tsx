@@ -12,8 +12,10 @@ const StyledHeadTitle = styled(Box)(() => ({
 const HeadTitle: FC<IHeadTitleProps> = () => {
   return (
     <StyledHeadTitle>
-      <Typography variant="h4">Projects</Typography>
-      <Typography variant="subtitle1">Последних работ</Typography>
+      <Typography variant="h4" component="h2">
+        Projects
+      </Typography>
+      <Typography variant="subtitle1">Последние работы</Typography>
     </StyledHeadTitle>
   );
 };

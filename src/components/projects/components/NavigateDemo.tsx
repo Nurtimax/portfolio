@@ -1,17 +1,24 @@
 import { FC } from 'react';
 import { Box, styled } from '@mui/material';
-import Link from 'next/link';
 
 import { Card } from '@/components/UI';
-import { IProjectsLinks } from '@/types/porjects';
+import { IProjectsLinks, ProjectLinkType } from '@/types/porjects';
 
 interface INavigateDemoProps {
   [key: string]: unknown;
+  title: string;
   links: IProjectsLinks[];
 }
 
+const LINK_LABELS: Record<ProjectLinkType, string> = {
+  demo: 'Демо',
+  github: 'Код на GitHub',
+  figma: 'Макет в Figma'
+};
+
 const StyledNavigateDemo = styled(Box)(() => ({
   display: 'flex',
+  flexWrap: 'wrap',
   gap: '1rem',
   alignItems: 'center',
   '& .demo__link': {
@@ -20,6 +27,7 @@ const StyledNavigateDemo = styled(Box)(() => ({
     alignItems: 'center',
     gap: '.4rem',
     fontWeight: '600',
+    color: 'white',
     '& svg': {
       fontSize: '1rem',
       width: '60%',
@@ -38,15 +46,23 @@ const StyledCard = styled(Card)(() => ({
   cursor: 'pointer'
 }));
 
-const NavigateDemo: FC<INavigateDemoProps> = ({ links }) => {
+const NavigateDemo: FC<INavigateDemoProps> = ({ title, links }) => {
   return (
     <StyledNavigateDemo>
       {links.map((link) => (
-        <Link href={link.link} className="demo__link" key={link.id}>
+        <a
+          href={link.link}
+          className="demo__link"
+          key={link.id}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${title}: ${LINK_LABELS[link.type]}`}
+          title={LINK_LABELS[link.type]}
+        >
           <StyledCard>
-            <link.ICON />
+            <link.ICON aria-hidden="true" />
           </StyledCard>
-        </Link>
+        </a>
       ))}
     </StyledNavigateDemo>
   );

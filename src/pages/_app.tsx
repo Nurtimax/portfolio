@@ -10,4 +10,3 @@ export default function App({ Component, pageProps }: AppProps) {
     </Providers>
   );
 }
-export const getInitialProps = async () => {};

@@ -1,5 +1,5 @@
 import { FC, SVGProps } from 'react';
-import { Grid, GridProps, IconButton, styled } from '@mui/material';
+import { Box, Grid, GridProps, styled } from '@mui/material';
 
 import SkillItemHeadTitle from './SkillItemHeadTitle';
 
@@ -28,9 +28,9 @@ const SkillItem: FC<ISkillItemProps> = ({ title, index, ICON, ...rest }) => {
   return (
     <StyledSkillItem item md={4} xs={6} {...rest}>
       <SkillItemHeadTitle title={title} index={index} />
-      <IconButton>
+      <Box sx={{ display: 'flex', padding: '8px' }} aria-hidden="true">
         <ICON width={35} height={35} />
-      </IconButton>
+      </Box>
     </StyledSkillItem>
   );
 };

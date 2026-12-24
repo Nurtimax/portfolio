@@ -21,6 +21,9 @@ const ThemeProvider: FC<ThemeProviderProps> = ({ children }) => {
 
   const theme = createTheme({
     palette: THEME_PALETTE,
+    typography: {
+      fontFamily: "'Montserrat', 'Helvetica', 'Arial', sans-serif"
+    },
     components: THEME_COMPONENTS
   });
 

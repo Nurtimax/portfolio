@@ -18,7 +18,7 @@ const HeadDescription: FC<IHeadDescriptionProps> = ({ description }) => {
   return (
     <StyledHeadDescription>
       {description.map((item, index) => (
-        <Typography variant="subtitle2" component="span" key={item}>
+        <Typography variant="subtitle2" component="p" key={item}>
           <span className="list">{String(index + 1).padStart(2, '0')}.</span> {item}{' '}
         </Typography>
       ))}

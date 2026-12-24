@@ -16,12 +16,12 @@ const HeadlineTitle: FC<IHeadlineTitleProps> = () => {
         animate={{ x: 0, opacity: 1 }}
         transition={{ duration: 1 }}
       >
-        <Typography variant="h4" component="h1">
+        <Typography variant="h4" component="h2">
           My Skills
         </Typography>
       </motion.div>
-      <Typography variant="subtitle1" component="h3">
-        Полностью увидеть, какие навыки я имею и выполнять для разработки проектов для вас
+      <Typography variant="subtitle1" component="p">
+        Навыки и технологии, которые я использую при разработке проектов
       </Typography>
     </StyledHeadlineTitle>
   );

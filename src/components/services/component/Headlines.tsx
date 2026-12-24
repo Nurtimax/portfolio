@@ -12,7 +12,9 @@ const StyledHeadlines = styled(Box)(() => ({
 const Headlines: FC<IHeadlinesProps> = () => {
   return (
     <StyledHeadlines>
-      <Typography variant="h4">Services</Typography>
+      <Typography variant="h4" component="h2">
+        Services
+      </Typography>
       <Typography variant="subtitle1">Что я предлагаю</Typography>
     </StyledHeadlines>
   );

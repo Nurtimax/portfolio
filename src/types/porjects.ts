@@ -9,10 +9,12 @@ interface IProjects {
   links: IProjectsLinks[];
 }
 
+export type ProjectLinkType = 'demo' | 'github' | 'figma';
+
 export interface IProjectsLinks {
   id: string;
   link: string;
-  type: string;
+  type: ProjectLinkType;
   ICON: FC<SVGProps<SVGSVGElement>>;
 }
 

@@ -1,56 +1,80 @@
-import { FC, useEffect, useState } from 'react';
+import { FC, useEffect } from 'react';
 import { Box, styled } from '@mui/material';
-import dynamic from 'next/dynamic';
 
-import Loading from '@/components/loading';
+import MainLayout from './main';
+import LayoutHead from './LayoutHead';
+
 import { useAppDispatch } from '@/hook/react-redux';
 import { actionLandingPositionSlice } from '@/store/slices/landing-position';
+import { PAGES, PagesTitles } from '@/utils/constants/pages';
 
-const MainLayout = dynamic(() => import('./main'), {
-  loading: () => <Loading />
-});
-const LayoutHead = dynamic(() => import('./LayoutHead'), {
-  loading: () => <Loading />
-});
+const SECTIONS: PagesTitles[] = [
+  PAGES.HOME,
+  PAGES.ABOUT,
+  PAGES.MY_SKILLS,
+  PAGES.SERVICES,
+  PAGES.PROJECTS,
+  PAGES.CONTACT
+];
 
-const StyledLayout = styled(Box)(({ theme }) => ({
+// Section anchors are scrolled to with a -70px offset because of the fixed header
+const ACTIVE_SECTION_OFFSET = 80;
+
+const StyledLayout = styled(Box)(() => ({
   color: 'white',
-  width: '100%',
-  [theme.breakpoints.down('md')]: {
-    width: '110%'
-  }
+  width: '100%'
 }));
 
 const Layout: FC = () => {
-  const [scrollPosition, setScrollPosition] = useState(0);
-
   const dispatch = useAppDispatch();
 
-  const handleScroll = () => {
-    const position = window.pageYOffset;
-    setScrollPosition(position);
-  };
-
   useEffect(() => {
-    window.addEventListener('scroll', handleScroll);
+    let frame = 0;
+    let current: PagesTitles | null = null;
 
-    if (scrollPosition > 5000) {
-      dispatch(actionLandingPositionSlice.changePosition('contact'));
-    } else if (scrollPosition > 3500) {
-      dispatch(actionLandingPositionSlice.changePosition('projects'));
-    } else if (scrollPosition > 2500) {
-      dispatch(actionLandingPositionSlice.changePosition('services'));
-    } else if (scrollPosition > 1350) {
-      dispatch(actionLandingPositionSlice.changePosition('my-skills'));
-    } else if (scrollPosition > 650) {
-      dispatch(actionLandingPositionSlice.changePosition('about'));
-    } else {
-      dispatch(actionLandingPositionSlice.changePosition('/'));
-    }
+    const update = () => {
+      frame = 0;
+
+      const isAtBottom =
+        window.scrollY > 0 &&
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+
+      let next: PagesTitles = PAGES.HOME;
+
+      SECTIONS.forEach((id) => {
+        const element = document.getElementById(id);
+
+        if (element && element.getBoundingClientRect().top <= ACTIVE_SECTION_OFFSET) {
+          next = id;
+        }
+      });
+
+      if (isAtBottom) {
+        next = PAGES.CONTACT;
+      }
+
+      if (next !== current) {
+        current = next;
+        dispatch(actionLandingPositionSlice.changePosition(next));
+      }
+    };
+
+    const handleScroll = () => {
+      if (!frame) {
+        frame = window.requestAnimationFrame(update);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll);
+    update();
+
     return () => {
       window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+      window.cancelAnimationFrame(frame);
     };
-  }, [dispatch, scrollPosition]);
+  }, [dispatch]);
 
   return (
     <StyledLayout>

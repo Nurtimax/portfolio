@@ -1,6 +1,6 @@
 import { FiExternalLink } from 'react-icons/fi';
 
-import { Bilingaul, Figma, Financial, Gadgetarium, Github, Medcheck, Trello } from '@/assets';
+import { Bilingual, Figma, Finanalyst, Gadgetarium, Github, Medcheck, Trello } from '@/assets';
 import { IProjects } from '@/types';
 
 const PROJECTS: IProjects[] = [
@@ -19,20 +19,15 @@ const PROJECTS: IProjects[] = [
         link: 'https://github.com/Nurtimax/medcheck',
         type: 'github',
         ICON: Github
-      },
-      {
-        id: '1_3',
-        link: 'https://www.figma.com/file/Jpn6DM9Tfsq7McSQrBK9Hb/MedCheck?type=design&node-id=52%3A5705&t=Vfc97bBVQOjaC8Jb-1',
-        type: 'figma',
-        ICON: Figma
       }
     ],
     projectImage: Medcheck,
     description: [
-      'Общая медицинская помощь: консультации у врачей различных специальностей, физические обследования, лечение болезней и травм.',
+      'MedCheck — сайт медицинской клиники: услуги, врачи, прайс, онлайн-запись к специалисту, личный кабинет пациента и админ-панель. Командный проект.',
+      'Общая медицинская помощь: консультации у врачей различных специальностей, медицинские осмотры, лечение болезней и травм.',
       'Стоматологические услуги: профилактические осмотры, лечение зубов и десен, ортодонтические услуги, имплантация зубов.',
       'Психологическая помощь: консультации психолога, терапия, лечение психических расстройств.',
-      'Лабораторные и диагностические услуги: анализы крови, мочи, изображение медицинской техники, такой как рентген, МРТ и КТ.',
+      'Лабораторные и диагностические услуги: анализы крови и мочи, медицинская визуализация (рентген, МРТ, КТ).',
       'Физиотерапия и реабилитация: лечение болезней опорно-двигательной системы, восстановительные процедуры после травм и операций.',
       'Услуги по охране здоровья: вакцинация, профилактика заболеваний, консультации по здоровому образу жизни, диетические рекомендации.',
       'Косметологические услуги: лечение кожных проблем, эстетическая косметология, коррекция фигуры.'
@@ -44,19 +39,19 @@ const PROJECTS: IProjects[] = [
     projectImage: Gadgetarium,
     links: [
       {
-        id: '1_1',
+        id: '2_1',
         link: 'https://gadgetarium.vercel.app/',
         type: 'demo',
         ICON: FiExternalLink
       },
       {
-        id: '1_3',
+        id: '2_2',
         link: 'https://github.com/Nurtimax/gadgetarium',
         type: 'github',
         ICON: Github
       },
       {
-        id: '1_2',
+        id: '2_3',
         link: 'https://www.figma.com/file/xiRfOZzx4shX7RovOuh2sy/Gadgetarium-(%D0%A8%D0%BA%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9-%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82)?type=design&node-id=3%3A26435&t=54EoG3G30J4TP1Ve-1',
         type: 'figma',
         ICON: Figma
@@ -70,23 +65,23 @@ const PROJECTS: IProjects[] = [
   },
   {
     id: '3',
-    title: 'Bilingaul',
-    projectImage: Bilingaul,
+    title: 'Bilingual',
+    projectImage: Bilingual,
     links: [
       {
-        id: '1_1',
-        link: 'https://bilingual-nextjs.vercel.app/',
+        id: '3_1',
+        link: 'https://bilimgual.vercel.app/',
         type: 'demo',
         ICON: FiExternalLink
       },
       {
-        id: '1_3',
-        link: 'https://github.com/Nurtimax/bilingual-nextjs',
+        id: '3_2',
+        link: 'https://github.com/Nurtimax/bilimgual',
         type: 'github',
         ICON: Github
       },
       {
-        id: '1_2',
+        id: '3_3',
         link: 'https://www.figma.com/file/Jsif3YTj9p3LqXL9DhEbvI/Bilingual?type=design&node-id=948%3A13239&t=UAXQ90HGWPp4JuaS-1',
         type: 'figma',
         ICON: Figma
@@ -100,48 +95,48 @@ const PROJECTS: IProjects[] = [
   },
   {
     id: '4',
-    title: 'Financial-Planner',
-    projectImage: Financial,
+    title: 'Finanalyst',
+    projectImage: Finanalyst,
     links: [
       {
-        id: '1_1',
-        link: 'https://financial-planner-three.vercel.app/',
+        id: '4_1',
+        link: 'https://finanalyst.vercel.app/',
         type: 'demo',
         ICON: FiExternalLink
       },
       {
-        id: '1_2',
-        link: 'https://github.com/Nurtimax/Financial-Planner',
+        id: '4_2',
+        link: 'https://github.com/Nurtimax/Finanalyst',
         type: 'github',
         ICON: Github
       }
     ],
     description: [
-      'Financial-Planner - это программа, которая помогает пользователю планировать свой бюджет и управлять финансами. Она включает в себя функционал, который позволяет пользователю рассчитывать свои расходы и доходы на месяц, а также получать общую картину своих финансов за выбранный период.',
-      'Кроме того, Financial-Planner может быть использован как калькулятор для выполнения различных финансовых расчетов, таких как расчет процентов по кредиту или вкладу, расчет инфляции и т.д.',
-      'В частности, для расчета суммы на 1 месяц пользователь может ввести свои доходы и расходы за этот период, и программа автоматически рассчитает остаток денежных средств на конец месяца. Для расчета общей суммы за месяц пользователь может ввести данные за несколько месяцев, и программа суммирует все доходы и расходы за этот период, показывая общую картину его финансов за этот период.'
+      'Finanalyst - это веб-приложение, которое помогает пользователю планировать свой бюджет и управлять финансами. Оно позволяет рассчитывать расходы и доходы по месяцам и получать общую картину своих финансов за выбранный период.',
+      'Основной экран - таблица сумм по магазинам и месяцам с автоматическим подсчётом итогов по строкам, столбцам и общего итога. Пользователь может создавать собственные таблицы и вести расписание по дням.',
+      'Вход выполняется через Firebase Authentication. Приложение также открывается как Telegram Web App через бота.'
     ]
   },
   {
-    id: '6',
+    id: '5',
     title: 'Trello',
     projectImage: Trello,
     links: [
       {
-        id: '1_1',
+        id: '5_1',
         link: 'https://nurtimax.github.io/my_trello/',
         type: 'demo',
         ICON: FiExternalLink
       },
       {
-        id: '1_2',
+        id: '5_2',
         link: 'https://github.com/Nurtimax/my_trello',
         type: 'github',
         ICON: Github
       }
     ],
     description: [
-      'Trello - это инструмент управления задачами и проектами, который позволяет создавать доски, на которых можно создавать списки задач и карточки, которые представляют собой конкретные задачи или задания. Карточки можно перемещать между списками для отслеживания статуса выполнения задачи, а также добавлять на них комментарии, вложения и сроки выполнения. Trello также имеет возможность приглашать других пользователей на доску и делиться задачами и проектами с коллегами или партнерами. Он может быть полезен для управления задачами в рамках командной работы, планирования проектов или управления личными делами.'
+      'Учебный клон Trello - инструмента управления задачами и проектами. В приложении есть регистрация и вход, доски с фоновыми изображениями, списки и карточки, которые можно добавлять, редактировать и удалять. Данные хранятся в Firebase Realtime Database.'
     ]
   }
 ];

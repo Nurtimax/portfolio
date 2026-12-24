@@ -3,7 +3,7 @@ import { FC, SVGProps } from 'react';
 const Responsive: FC<SVGProps<SVGSVGElement>> = (props) => {
   return (
     <svg
-      fill="#000000"
+      fill="currentColor"
       width="800px"
       height="800px"
       viewBox="0 0 30 30"

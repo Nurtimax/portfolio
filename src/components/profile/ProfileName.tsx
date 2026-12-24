@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 
 const StyledProfileName = styled(Box)(() => ({
   alignSelf: 'flex-end',
-  '& h2': {
+  '& h1': {
     color: 'red'
   }
 }));
@@ -17,7 +17,7 @@ const ProfileName: FC = () => {
         animate={{ x: 0, opacity: 1 }}
         transition={{ duration: 1 }}
       >
-        <Typography component="h2" variant="h4">
+        <Typography component="h1" variant="h4">
           Нуртилек Максатбек
         </Typography>
       </motion.div>

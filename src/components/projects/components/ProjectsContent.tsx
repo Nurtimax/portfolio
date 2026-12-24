@@ -3,6 +3,7 @@ import { Box, styled } from '@mui/material';
 
 import ProjectsLists from './ProjectsLists';
 import HeadTitle from './HeadTitle';
+import GithubProjects from './GithubProjects';
 
 interface IProjectsContentProps {
   [key: string]: unknown;
@@ -15,6 +16,7 @@ const ProjectsContent: FC<IProjectsContentProps> = () => {
     <StyledProjectsContent>
       <HeadTitle />
       <ProjectsLists />
+      <GithubProjects />
     </StyledProjectsContent>
   );
 };

@@ -9,17 +9,20 @@ import { IProjectsLinks } from '@/types/porjects';
 
 interface IProjectViewProps {
   [key: string]: unknown;
+  title: string;
   projectImage: StaticImageData;
   links: IProjectsLinks[];
 }
 
-const StyledProjectView = styled(Box)(() => ({}));
+const StyledProjectView = styled(Box)(() => ({
+  minWidth: 0
+}));
 
-const ProjectView: FC<IProjectViewProps> = ({ projectImage, links }) => {
+const ProjectView: FC<IProjectViewProps> = ({ title, projectImage, links }) => {
   return (
     <StyledProjectView>
-      <ProjectPicture projectImage={projectImage} />
-      <NavigateDemo links={links} />
+      <ProjectPicture title={title} projectImage={projectImage} />
+      <NavigateDemo title={title} links={links} />
     </StyledProjectView>
   );
 };

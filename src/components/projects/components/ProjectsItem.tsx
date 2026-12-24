@@ -17,12 +17,12 @@ interface IProjectsItemProps extends GridProps {
 
 const StyledProjectsItem = styled(Grid)(({ theme }) => ({
   display: 'grid',
-  gridTemplateColumns: '1fr 2fr',
+  gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 2fr)',
   padding: '1rem 0',
   gap: '1rem',
   borderBottom: '1px solid red',
   [theme.breakpoints.down('sm')]: {
-    gridTemplateColumns: '1fr'
+    gridTemplateColumns: 'minmax(0, 1fr)'
   },
   '&:last-child': {
     borderBottom: 'none'
@@ -38,7 +38,7 @@ const ProjectsItem: FC<IProjectsItemProps> = ({
 }) => {
   return (
     <StyledProjectsItem {...rest}>
-      <ProjectView projectImage={projectImage} links={links} />
+      <ProjectView title={title} projectImage={projectImage} links={links} />
       <Headlines title={title} description={description} />
     </StyledProjectsItem>
   );
