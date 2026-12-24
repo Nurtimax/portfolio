@@ -17,7 +17,7 @@ const Github: FC<SVGProps<SVGSVGElement>> = (props) => {
         <g
           id="Dribbble-Light-Preview"
           transform="translate(-140.000000, -7559.000000)"
-          fill="#000000"
+          fill="currentColor"
         >
           <g id="icons" transform="translate(56.000000, 160.000000)">
             <path

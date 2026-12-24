@@ -22,7 +22,7 @@ const MainContactContent: FC<IMainContactContentProps> = ({ isWork }) => {
       <Headlines />
       {isWork ? <FormContent /> : null}
 
-      <SocialMediaIcons sx={{ justifySelf: 'center' }} />
+      <SocialMediaIcons sx={{ justifyContent: 'center' }} />
     </StyledMainContactContent>
   );
 };

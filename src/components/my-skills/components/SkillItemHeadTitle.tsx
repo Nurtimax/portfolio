@@ -16,7 +16,7 @@ const StyledSkillItemHeadTitle = styled(Box)(() => ({
 const SkillItemHeadTitle: FC<ISkillItemHeadTitleProps> = ({ index, title }) => {
   return (
     <StyledSkillItemHeadTitle>
-      <Typography variant="caption">{index + 1}.</Typography>
+      <Typography variant="caption">{index + 1}.&nbsp;</Typography>
       <Typography variant="caption">{title}</Typography>
     </StyledSkillItemHeadTitle>
   );

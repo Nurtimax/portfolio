@@ -1,19 +1,19 @@
 import { FC, SVGProps } from 'react';
-import { Grid, GridProps, Typography, styled } from '@mui/material';
+import { Box, BoxProps, Typography, styled } from '@mui/material';
 
-interface IServicesItemProps extends GridProps {
-  [key: string]: unknown;
+interface IServicesItemProps extends BoxProps {
   title: string;
   ICON: FC<SVGProps<SVGSVGElement>>;
 }
 
-const StyledServicesItem = styled(Grid)(() => ({
+const StyledServicesItem = styled(Box)(() => ({
   border: '1px solid #cdcdcd',
   borderRadius: '3px',
   display: 'grid',
+  gap: '1rem',
   padding: '1rem',
   width: '100%',
-  height: '30vh',
+  minHeight: '200px',
   '&:hover': {
     background: '#ffffff2d'
   }
@@ -21,9 +21,11 @@ const StyledServicesItem = styled(Grid)(() => ({
 
 const ServicesItem: FC<IServicesItemProps> = ({ title, ICON, ...props }) => {
   return (
-    <StyledServicesItem item md={3.8} sm={12} {...props}>
-      <ICON fontSize="5rem" style={{ justifySelf: 'center', color: 'white' }} />
-      <Typography variant="subtitle1">{title}</Typography>
+    <StyledServicesItem {...props}>
+      <ICON fontSize="5rem" style={{ justifySelf: 'center', color: 'white' }} aria-hidden="true" />
+      <Typography variant="subtitle1" component="h3">
+        {title}
+      </Typography>
     </StyledServicesItem>
   );
 };

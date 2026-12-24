@@ -13,7 +13,9 @@ const StyledHeadlines = styled(Box)(() => ({
 const Headlines: FC<IHeadlinesProps> = () => {
   return (
     <StyledHeadlines>
-      <Typography variant="h4">Contact Me</Typography>
+      <Typography variant="h4" component="h2">
+        Contact Me
+      </Typography>
     </StyledHeadlines>
   );
 };

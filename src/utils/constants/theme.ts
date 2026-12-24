@@ -138,7 +138,10 @@ export const THEME_COMPONENTS: Components<Omit<Theme, 'components'>> | undefined
         props: { variant: 'contained' },
         style: () => ({
           background: '#F10000',
-          color: '#f5f5f5'
+          color: '#f5f5f5',
+          '&:hover': {
+            background: '#B80000'
+          }
         })
       }
     ]

@@ -20,7 +20,9 @@ const StyledChakraButton = styled(ChakraButton)(() => ({
 const MenuButton: FC<IMenuButtonProps> = ({ Button, isMobile }) => {
   return (
     <StyledMenuButton sx={{ display: isMobile ? { xs: 'flex', md: 'none' } : {} }}>
-      <StyledChakraButton>{Button ? Button : <MoreVertIcon />}</StyledChakraButton>
+      <StyledChakraButton aria-label="Меню">
+        {Button ? Button : <MoreVertIcon />}
+      </StyledChakraButton>
     </StyledMenuButton>
   );
 };

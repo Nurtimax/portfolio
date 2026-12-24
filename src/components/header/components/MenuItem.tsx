@@ -34,6 +34,8 @@ const MenuItem: FC<MenuItemProps> = ({ to, children }) => {
       <Link
         activeClass="active"
         to={to}
+        href={to === '/' ? '#' : `#${to}`}
+        aria-current={position === to ? 'true' : undefined}
         spy={true}
         smooth={true}
         offset={-70}

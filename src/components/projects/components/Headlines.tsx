@@ -10,7 +10,7 @@ interface IHeadlinesProps {
 }
 
 const StyledHeadlines = styled(Box)(() => ({
-  '& h1': {
+  '& h3': {
     color: 'red'
   }
 }));
@@ -18,7 +18,7 @@ const StyledHeadlines = styled(Box)(() => ({
 const Headlines: FC<IHeadlinesProps> = ({ title, description }) => {
   return (
     <StyledHeadlines>
-      <Typography variant="h6" component="h1">
+      <Typography variant="h6" component="h3">
         {title}
       </Typography>
       <HeadDescription description={description} />

@@ -52,7 +52,13 @@ const ProfilePicture: FC<IProfilePicture> = ({ ...props }) => {
           transition={{ duration: 1 }}
         >
           <StyledCard>
-            <StyledImage src={MyPhoto.src} alt="nurtilek" width="100" height="100" />
+            <StyledImage
+              src={MyPhoto.src}
+              alt="Нуртилек Максатбек"
+              width="100"
+              height="100"
+              priority
+            />
           </StyledCard>
         </motion.div>
       </motion.div>

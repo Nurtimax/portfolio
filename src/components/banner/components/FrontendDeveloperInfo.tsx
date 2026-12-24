@@ -12,12 +12,11 @@ const FrontendDeveloperInfo: FC = () => {
         animate={{ x: 0, opacity: 1 }}
         transition={{ duration: 1 }}
       >
-        <Typography component="h3" variant="h5">
+        <Typography component="p" variant="h5">
           Frontend Developer
         </Typography>
         <Typography component="p" variant="subtitle1">
-          Опытный frontend-разработчик, специализирующийся на HTML, CSS и JavaScript, работавший с
-          React.
+          Frontend-разработчик, специализирующийся на React, Next.js и TypeScript.
         </Typography>
       </motion.div>
     </StyledFrontendDeveloperInfo>

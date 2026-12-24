@@ -1,5 +1,11 @@
 import { ReactNode } from 'react';
 
+const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/**
+ * Wraps every occurrence of the given skills inside the text with an element,
+ * leaving the rest of the text (including punctuation) untouched.
+ */
 const findSkillsAndChangeToReactElement = (
   title: string,
   findElement: string[],
@@ -7,23 +13,25 @@ const findSkillsAndChangeToReactElement = (
 ): ReactNode => {
   const HTMLElement = element || 'span';
 
-  let count = 0;
+  if (!findElement.length) {
+    return title;
+  }
 
-  const findSkill = title.split(',').map((item) => {
-    if (findElement.some((el) => el === item)) {
-      count = count + 1;
-      return (
-        <HTMLElement key={item}>
-          {' '}
-          {item}
-          {count !== findElement.length - 1 ? ', ' : ''}
-        </HTMLElement>
-      );
-    }
-    return item;
-  });
+  // Longest first, so that "Redux Toolkit" wins over "Redux"
+  const pattern = [...findElement]
+    .sort((a, b) => b.length - a.length)
+    .map(escapeRegExp)
+    .join('|');
 
-  return <>{findSkill}</>;
+  const parts = title.split(new RegExp(`(${pattern})`));
+
+  return (
+    <>
+      {parts.map((part, index) =>
+        index % 2 === 1 ? <HTMLElement key={`${part}-${index}`}>{part}</HTMLElement> : part
+      )}
+    </>
+  );
 };
 
 export default findSkillsAndChangeToReactElement;

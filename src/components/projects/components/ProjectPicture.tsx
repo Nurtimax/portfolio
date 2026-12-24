@@ -4,21 +4,27 @@ import Image, { StaticImageData } from 'next/image';
 
 interface IProjectPictureProps {
   [key: string]: unknown;
+  title: string;
   projectImage: StaticImageData;
 }
 
 const StyledProjectPicture = styled(Box)(() => ({
   border: '1px solid #cdcdcd',
+  lineHeight: 0,
   '& img': {
     width: '100%',
-    height: '100%'
+    height: 'auto'
   }
 }));
 
-const ProjectPicture: FC<IProjectPictureProps> = ({ projectImage }) => {
+const ProjectPicture: FC<IProjectPictureProps> = ({ title, projectImage }) => {
   return (
     <StyledProjectPicture>
-      <Image src={projectImage.src} alt="project" width={100} height={100} />
+      <Image
+        src={projectImage}
+        alt={`Скриншот проекта ${title}`}
+        sizes="(max-width: 600px) 100vw, 400px"
+      />
     </StyledProjectPicture>
   );
 };

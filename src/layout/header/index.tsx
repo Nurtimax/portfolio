@@ -1,12 +1,7 @@
 import { FC, ReactElement, cloneElement } from 'react';
 import { AppBar, styled, useScrollTrigger } from '@mui/material';
-import dynamic from 'next/dynamic';
 
-import Loading from '@/components/loading';
-
-const MainHeader = dynamic(() => import('../../components/header'), {
-  loading: () => <Loading />
-});
+import MainHeader from '@/components/header';
 
 const StyledHeader = styled(AppBar)(({ theme }) => ({
   background: theme.palette.primary.main

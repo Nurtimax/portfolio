@@ -1,6 +1,5 @@
 import { CgWebsite } from 'react-icons/cg';
-import { GrOptimize } from 'react-icons/gr';
-import { MdIntegrationInstructions } from 'react-icons/md';
+import { MdIntegrationInstructions, MdSpeed } from 'react-icons/md';
 import { SiTestinglibrary, SiWebcomponentsdotorg } from 'react-icons/si';
 import { FcSupport } from 'react-icons/fc';
 
@@ -17,8 +16,8 @@ const SERVICES_CARD: IServicesTypes[] = [
     title: 'Создание пользовательских интерфейсов (UI) и компонентов для веб-приложений',
     ICON: SiWebcomponentsdotorg
   },
-  { id: 2, title: 'Оптимизация производительности веб-приложений и сайтов', ICON: GrOptimize },
-  { id: 3, title: 'Интеграция с API и бэкэнд-сервисами', ICON: MdIntegrationInstructions },
+  { id: 2, title: 'Оптимизация производительности веб-приложений и сайтов', ICON: MdSpeed },
+  { id: 3, title: 'Интеграция с API и бэкенд-сервисами', ICON: MdIntegrationInstructions },
   { id: 4, title: 'Тестирование и отладка кода', ICON: SiTestinglibrary },
   { id: 5, title: 'Техническая поддержка и сопровождение проектов', ICON: FcSupport }
 ];

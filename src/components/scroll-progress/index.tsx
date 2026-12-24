@@ -1,4 +1,4 @@
-import { FC, useEffect, useMemo, useState } from 'react';
+import { FC, useEffect, useState } from 'react';
 import { Box, styled } from '@mui/material';
 
 interface IScrollProgessProps {
@@ -14,51 +14,26 @@ const StyledScrollProgress = styled(Box)(() => ({
 }));
 
 const ScrollProgress: FC<IScrollProgessProps> = () => {
-  const [scrollSize, setScrollSize] = useState(0);
-  const [scrollPosition, setScrollPosition] = useState(0);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    const handleScrollSize = () => {
-      const bodyScrollHeight = document.body.scrollHeight;
+    const update = () => {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
 
-      setScrollSize(bodyScrollHeight);
+      setProgress(maxScroll > 0 ? Math.min(100, (window.scrollY / maxScroll) * 100) : 0);
     };
 
-    const handleScroll = () => {
-      const scrollY = window.scrollY || document.documentElement.scrollTop;
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
 
-      if (scrollY) {
-        setScrollPosition(scrollY);
-      } else {
-        setScrollPosition(0);
-      }
-    };
-
-    // Attach the scroll event listener
-    window.addEventListener('scroll', handleScroll);
-
-    window.addEventListener('scroll', handleScrollSize);
-
-    // Clean up the event listener on component unmount
     return () => {
-      window.removeEventListener('scroll', handleScroll);
-
-      //
-      window.removeEventListener('scroll', handleScrollSize);
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
     };
   }, []);
 
-  const widthPercent = useMemo(() => {
-    if (scrollPosition === 0) {
-      return 0;
-    }
-    if (scrollPosition < 1000) {
-      return ((scrollPosition + 400) / scrollSize) * 100;
-    }
-    return ((scrollPosition + 900) / scrollSize) * 100;
-  }, [scrollPosition, scrollSize]);
-
-  return <StyledScrollProgress sx={{ width: `${widthPercent}%` }} />;
+  return <StyledScrollProgress aria-hidden="true" style={{ width: `${progress}%` }} />;
 };
 
 export default ScrollProgress;

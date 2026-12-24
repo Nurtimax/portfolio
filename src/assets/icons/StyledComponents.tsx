@@ -3,7 +3,7 @@ import { FC, SVGProps } from 'react';
 const StyledComponents: FC<SVGProps<SVGSVGElement>> = (props) => {
   return (
     <svg
-      fill="#000000"
+      fill="currentColor"
       width="800px"
       height="800px"
       viewBox="0 0 24 24"

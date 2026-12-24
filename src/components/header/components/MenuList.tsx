@@ -12,7 +12,11 @@ const StyledMenuList = styled(Box)(() => ({
 
 const MenuList: FC = () => {
   return (
-    <StyledMenuList sx={{ display: { xs: 'none', md: 'flex' } }}>
+    <StyledMenuList
+      component="nav"
+      aria-label="Основная навигация"
+      sx={{ display: { xs: 'none', md: 'flex' } }}
+    >
       {MENULISTS.map((list) => (
         <MenuItem to={list.path} key={list.id}>
           {list.children}
